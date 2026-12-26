@@ -1,0 +1,182 @@
+{
+  "uid": "telemetry-scaling",
+  "title": "Масштабирование HPA",
+  "description": "Telemetry Lab · локальный стенд Kind",
+  "editable": true,
+  "tags": [
+    "telemetry",
+    "kind"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "browser",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Реплики Deployment",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 13,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "kube_horizontalpodautoscaler_status_current_replicas{namespace=\"telemetry\",horizontalpodautoscaler=\"telemetry\"}",
+          "legendFormat": "текущие"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "kube_horizontalpodautoscaler_status_desired_replicas{namespace=\"telemetry\",horizontalpodautoscaler=\"telemetry\"}",
+          "legendFormat": "желаемые"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "kube_deployment_status_replicas_available{namespace=\"telemetry\",deployment=\"telemetry\"}",
+          "legendFormat": "доступные"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "CPU процесса на pod",
+      "description": "Миллиядер на pod по метрике процесса Go. HPA использует Metrics Server.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 13,
+        "y": 0,
+        "w": 11,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "1000 * sum by (pod)(rate(process_cpu_seconds_total{job=\"telemetry\"}[30s]))",
+          "legendFormat": "{{pod}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Принятые события по pod",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum by (pod)(rate(telemetry_http_requests_total{job=\"telemetry\",route=\"ingest\",code=\"Accepted\"}[30s]))",
+          "legendFormat": "{{pod}}"
+        }
+      ]
+    }
+  ]
+}

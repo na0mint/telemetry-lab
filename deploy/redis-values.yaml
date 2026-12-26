@@ -1,0 +1,22 @@
+architecture: standalone
+global:
+  security:
+    allowInsecureImages: true
+image:
+  repository: bitnamilegacy/redis
+  tag: 8.0.3-debian-12-r1
+auth:
+  enabled: true
+  existingSecret: redis-auth
+  existingSecretPasswordKey: redis-password
+commonConfiguration: |-
+  appendonly no
+  save ""
+  maxmemory 32mb
+  maxmemory-policy allkeys-lru
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests: {cpu: 40m, memory: 40Mi}
+    limits: {cpu: 500m, memory: 96Mi}

@@ -1,0 +1,173 @@
+{
+  "uid": "telemetry-anomalies",
+  "title": "Аномалии потока",
+  "description": "Telemetry Lab · локальный стенд Kind",
+  "editable": true,
+  "tags": [
+    "telemetry",
+    "kind"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "browser",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Аномалии в минуту",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 13,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum(rate(telemetry_anomalies_total{job=\"telemetry\"}[1m])) * 60",
+          "legendFormat": "событий/мин"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "vector(5)",
+          "legendFormat": "порог предупреждения"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Доля аномалий среди оценённых событий",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 13,
+        "y": 0,
+        "w": 11,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "100 * sum(rate(telemetry_anomalies_total{job=\"telemetry\"}[1m])) / clamp_min(sum(rate(telemetry_scored_total{job=\"telemetry\"}[1m])), 0.001)",
+          "legendFormat": "Доля аномалий среди оценённых событий"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Состояние TelemetryAnomalyBurst",
+      "description": "1 означает, что правило сработало",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "max(ALERTS{alertname=\"TelemetryAnomalyBurst\",alertstate=\"firing\"}) or vector(0)",
+          "legendFormat": "Состояние TelemetryAnomalyBurst"
+        }
+      ]
+    }
+  ]
+}

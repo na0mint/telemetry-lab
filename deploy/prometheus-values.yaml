@@ -1,0 +1,55 @@
+server:
+  retention: 2d
+  persistentVolume:
+    enabled: false
+  resources:
+    requests: {cpu: 75m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  global:
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    evaluation_interval: 5s
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+  config:
+    route:
+      receiver: lab-ui
+      group_wait: 5s
+      group_interval: 30s
+      repeat_interval: 1h
+    receivers:
+      - name: lab-ui
+scrapeConfigs:
+  telemetry:
+    enabled: true
+    metrics_path: /metrics
+    kubernetes_sd_configs:
+      - role: endpointslice
+        namespaces:
+          names: [telemetry]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_service_name, __meta_kubernetes_endpointslice_port_name]
+        regex: telemetry;http
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: telemetry
+        rules:
+          - alert: TelemetryAnomalyBurst
+            expr: sum(rate(telemetry_anomalies_total{job="telemetry"}[1m])) * 60 > 5
+            for: 15s
+            labels:
+              severity: warning
+            annotations:
+              summary: "More than five telemetry anomalies per minute"

@@ -1,0 +1,15 @@
+controller:
+  ingressClass:
+    name: telemetry-nginx
+    setAsDefaultIngress: false
+  enableCustomResources: false
+  replicaCount: 1
+  service:
+    type: NodePort
+    httpPort:
+      nodePort: 30080
+    httpsPort:
+      enable: false
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 750m, memory: 192Mi}

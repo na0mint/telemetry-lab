@@ -1,0 +1,248 @@
+{
+  "uid": "telemetry-traffic",
+  "title": "Поток и задержка",
+  "description": "Telemetry Lab · локальный стенд Kind",
+  "editable": true,
+  "tags": [
+    "telemetry",
+    "kind"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "browser",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Приём событий",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum(rate(telemetry_http_requests_total{job=\"telemetry\",route=\"ingest\"}[30s]))",
+          "legendFormat": "все POST"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum(rate(telemetry_http_requests_total{job=\"telemetry\",route=\"ingest\",code=\"Accepted\"}[30s]))",
+          "legendFormat": "HTTP 202"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Задержка POST",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "1000 * histogram_quantile(0.5, sum by (le) (rate(telemetry_http_duration_seconds_bucket{job=\"telemetry\",route=\"ingest\"}[30s])))",
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "1000 * histogram_quantile(0.95, sum by (le) (rate(telemetry_http_duration_seconds_bucket{job=\"telemetry\",route=\"ingest\"}[30s])))",
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "1000 * histogram_quantile(0.99, sum by (le) (rate(telemetry_http_duration_seconds_bucket{job=\"telemetry\",route=\"ingest\"}[30s])))",
+          "legendFormat": "p99"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Доля успешных POST",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "100 * sum(rate(telemetry_http_requests_total{job=\"telemetry\",route=\"ingest\",code=\"Accepted\"}[30s])) / clamp_min(sum(rate(telemetry_http_requests_total{job=\"telemetry\",route=\"ingest\"}[30s])), 0.001)",
+          "legendFormat": "Доля успешных POST"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Ошибки Redis и переполнение очереди",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "telemetry-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum(rate(telemetry_cache_errors_total{job=\"telemetry\"}[1m]))",
+          "legendFormat": "Redis"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "telemetry-prom"
+          },
+          "expr": "sum(rate(telemetry_queue_dropped_total{job=\"telemetry\"}[1m]))",
+          "legendFormat": "очередь"
+        }
+      ]
+    }
+  ]
+}
