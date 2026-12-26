@@ -107,7 +107,7 @@ python3 load/cache-summary.py run/cache-k6.json
 - [Go HTTP API](main.go), [окно и z-score](stats.go), [тесты](stats_test.go).
 - [Манифест Kubernetes](deploy/app.yaml), [Helm values и дашборды](deploy/).
 - [Сценарии нагрузки](load/), [снимки и сырые данные](evidence/README.md).
-- [Отчёт и презентация](output/pdf/). История проекта сохранена в Git, а автономную копию можно клонировать командой `git clone output/telemetry-lab.bundle`.
+- [Отчёт и презентация](output/pdf/). Автономная копия репозитория и PDF доступны в [релизе v1.0.0](https://github.com/na0mint/telemetry-lab/releases/tag/v1.0.0). Для клонирования скачанного пакета используйте `git clone telemetry-lab.bundle`.
 
 ## Документация
 
