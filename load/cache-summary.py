@@ -1,4 +1,5 @@
 """Summarize interleaved cache measurements from k6 and Prometheus."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,10 @@ def query(expression):
 
 
 def main():
-    report = json.loads(Path("evidence/logs/cache-k6.json").read_text())["metrics"]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("summary", nargs="?", type=Path, default=Path("evidence/logs/cache-k6.json"))
+    args = parser.parse_args()
+    report = json.loads(args.summary.read_text())["metrics"]
     selector = '{job="telemetry",route="analyze",mode=~"cached|raw"}'
     expr = (
         f"1000 * sum by (mode)(increase(telemetry_http_duration_seconds_sum{selector}[45s]))"

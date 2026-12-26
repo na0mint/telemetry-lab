@@ -1,0 +1,15 @@
+go version go1.25.0 darwin/arm64
+# example.com/telemetry-lab.test
+ld: warning: '/private/var/folders/j8/lhkywkjn2blg34j2md3n0bkm0000gn/T/go-link-3490996140/000013.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestWindowUsesPreviousFifty
+--- PASS: TestWindowUsesPreviousFifty (0.00s)
+=== RUN   TestConstantBaseline
+--- PASS: TestConstantBaseline (0.00s)
+=== RUN   TestSyntheticSignal
+seed=42 warmup=50 scored=10000 regular=9879 TP=121 TN=9652 FP=227 FN=0
+forecast_hit_10pct=100.00% MAE=8.284 RPS accuracy=97.73% recall=100.00% precision=34.77% FPR=2.30%
+--- PASS: TestSyntheticSignal (0.02s)
+=== RUN   TestRejectMalformedInput
+--- PASS: TestRejectMalformedInput (0.00s)
+PASS
+ok  	example.com/telemetry-lab	1.484s

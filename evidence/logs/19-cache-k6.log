@@ -1,0 +1,149 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: load/cache.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 40 max VUs, 1m0s max duration (incl. graceful stop):
+              * compare: 100.00 iterations/s for 30s (maxVUs: 12-40, gracefulStop: 30s)
+
+
+running (0m01.0s), 01/12 VUs, 98 complete and 0 interrupted iterations
+compare   [   3% ] 01/12 VUs  01.0s/30s  100.00 iters/s
+
+running (0m02.0s), 00/12 VUs, 198 complete and 0 interrupted iterations
+compare   [   7% ] 00/12 VUs  02.0s/30s  100.00 iters/s
+
+running (0m03.0s), 01/12 VUs, 298 complete and 0 interrupted iterations
+compare   [  10% ] 01/12 VUs  03.0s/30s  100.00 iters/s
+
+running (0m04.0s), 01/12 VUs, 398 complete and 0 interrupted iterations
+compare   [  13% ] 01/12 VUs  04.0s/30s  100.00 iters/s
+
+running (0m05.0s), 00/12 VUs, 498 complete and 0 interrupted iterations
+compare   [  17% ] 01/12 VUs  05.0s/30s  100.00 iters/s
+
+running (0m06.0s), 00/12 VUs, 598 complete and 0 interrupted iterations
+compare   [  20% ] 01/12 VUs  06.0s/30s  100.00 iters/s
+
+running (0m07.0s), 00/12 VUs, 698 complete and 0 interrupted iterations
+compare   [  23% ] 01/12 VUs  07.0s/30s  100.00 iters/s
+
+running (0m08.0s), 01/12 VUs, 798 complete and 0 interrupted iterations
+compare   [  27% ] 01/12 VUs  08.0s/30s  100.00 iters/s
+
+running (0m09.0s), 01/12 VUs, 898 complete and 0 interrupted iterations
+compare   [  30% ] 01/12 VUs  09.0s/30s  100.00 iters/s
+
+running (0m10.0s), 01/12 VUs, 998 complete and 0 interrupted iterations
+compare   [  33% ] 01/12 VUs  10.0s/30s  100.00 iters/s
+
+running (0m11.0s), 01/12 VUs, 1098 complete and 0 interrupted iterations
+compare   [  37% ] 01/12 VUs  11.0s/30s  100.00 iters/s
+
+running (0m12.0s), 01/12 VUs, 1198 complete and 0 interrupted iterations
+compare   [  40% ] 01/12 VUs  12.0s/30s  100.00 iters/s
+
+running (0m13.0s), 00/12 VUs, 1298 complete and 0 interrupted iterations
+compare   [  43% ] 00/12 VUs  13.0s/30s  100.00 iters/s
+
+running (0m14.0s), 01/12 VUs, 1398 complete and 0 interrupted iterations
+compare   [  47% ] 01/12 VUs  14.0s/30s  100.00 iters/s
+
+running (0m15.0s), 01/12 VUs, 1498 complete and 0 interrupted iterations
+compare   [  50% ] 01/12 VUs  15.0s/30s  100.00 iters/s
+
+running (0m16.0s), 01/12 VUs, 1598 complete and 0 interrupted iterations
+compare   [  53% ] 01/12 VUs  16.0s/30s  100.00 iters/s
+
+running (0m17.0s), 01/12 VUs, 1698 complete and 0 interrupted iterations
+compare   [  57% ] 01/12 VUs  17.0s/30s  100.00 iters/s
+
+running (0m18.0s), 01/12 VUs, 1798 complete and 0 interrupted iterations
+compare   [  60% ] 01/12 VUs  18.0s/30s  100.00 iters/s
+
+running (0m19.0s), 01/12 VUs, 1898 complete and 0 interrupted iterations
+compare   [  63% ] 01/12 VUs  19.0s/30s  100.00 iters/s
+
+running (0m20.0s), 01/12 VUs, 1998 complete and 0 interrupted iterations
+compare   [  67% ] 01/12 VUs  20.0s/30s  100.00 iters/s
+
+running (0m21.0s), 01/12 VUs, 2098 complete and 0 interrupted iterations
+compare   [  70% ] 01/12 VUs  21.0s/30s  100.00 iters/s
+
+running (0m22.0s), 00/12 VUs, 2198 complete and 0 interrupted iterations
+compare   [  73% ] 00/12 VUs  22.0s/30s  100.00 iters/s
+
+running (0m23.0s), 01/12 VUs, 2298 complete and 0 interrupted iterations
+compare   [  77% ] 01/12 VUs  23.0s/30s  100.00 iters/s
+
+running (0m24.0s), 01/12 VUs, 2398 complete and 0 interrupted iterations
+compare   [  80% ] 01/12 VUs  24.0s/30s  100.00 iters/s
+
+running (0m25.0s), 00/12 VUs, 2498 complete and 0 interrupted iterations
+compare   [  83% ] 00/12 VUs  25.0s/30s  100.00 iters/s
+
+running (0m26.0s), 01/12 VUs, 2598 complete and 0 interrupted iterations
+compare   [  87% ] 01/12 VUs  26.0s/30s  100.00 iters/s
+
+running (0m27.0s), 00/12 VUs, 2698 complete and 0 interrupted iterations
+compare   [  90% ] 00/12 VUs  27.0s/30s  100.00 iters/s
+
+running (0m28.0s), 00/12 VUs, 2798 complete and 0 interrupted iterations
+compare   [  93% ] 00/12 VUs  28.0s/30s  100.00 iters/s
+
+running (0m29.0s), 01/12 VUs, 2898 complete and 0 interrupted iterations
+compare   [  97% ] 01/12 VUs  29.0s/30s  100.00 iters/s
+
+running (0m30.0s), 01/12 VUs, 2998 complete and 0 interrupted iterations
+compare   [ 100% ] 01/12 VUs  30.0s/30s  100.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 6000    199.885579/s
+    checks_succeeded...................: 100.00% 6000 out of 6000
+    checks_failed......................: 0.00%   0 out of 6000
+
+    ✓ HTTP 200
+
+    CUSTOM
+    cached_ms...............................................................: avg=1.51ms med=1.20ms p(95)=3.42ms p(99)=7.27ms  max=22.44ms
+    raw_ms..................................................................: avg=1.56ms med=1.27ms p(95)=3.48ms p(99)=7.20ms  max=17.22ms
+
+    HTTP
+    http_req_duration.......................................................: avg=1.54ms med=1.24ms p(95)=3.47ms p(99)=7.20ms  max=22.44ms
+      { expected_response:true }............................................: avg=1.54ms med=1.24ms p(95)=3.47ms p(99)=7.20ms  max=22.44ms
+    http_req_failed.........................................................: 0.00%  0 out of 6002
+    http_reqs...............................................................: 6002   199.952207/s
+
+    EXECUTION
+    dropped_iterations......................................................: 0      0/s
+    iteration_duration......................................................: avg=3.26ms med=2.64ms p(95)=6.64ms p(99)=11.14ms max=24.02ms
+    iterations..............................................................: 3000   99.942789/s
+    vus.....................................................................: 1      min=1         max=1 
+    vus_max.................................................................: 12     min=12        max=12
+
+    NETWORK
+    data_received...........................................................: 2.7 MB 91 kB/s
+    data_sent...............................................................: 633 kB 21 kB/s
+
+
+
+
+running (0m30.0s), 00/12 VUs, 3000 complete and 0 interrupted iterations
+compare ✓ [ 100% ] 00/12 VUs  30s  100.00 iters/s

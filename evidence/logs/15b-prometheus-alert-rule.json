@@ -1,0 +1,48 @@
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "telemetry",
+                "file": "/etc/config/alerting_rules.yml",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "TelemetryAnomalyBurst",
+                        "query": "sum(rate(telemetry_anomalies_total{job=\"telemetry\"}[1m])) * 60 > 5",
+                        "duration": 15,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "summary": "More than five telemetry anomalies per minute"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "TelemetryAnomalyBurst",
+                                    "severity": "warning"
+                                },
+                                "annotations": {
+                                    "summary": "More than five telemetry anomalies per minute"
+                                },
+                                "state": "firing",
+                                "activeAt": "2026-12-26T22:57:36.044275662Z",
+                                "value": "1.1513988112323184e+03"
+                            }
+                        ],
+                        "health": "ok",
+                        "evaluationTime": 0.000520375,
+                        "lastEvaluation": "2026-12-26T23:00:06.044194965Z",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 5,
+                "limit": 0,
+                "evaluationTime": 0.00056425,
+                "lastEvaluation": "2026-12-26T23:00:06.044153923Z"
+            }
+        ]
+    }
+}

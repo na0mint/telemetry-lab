@@ -11,9 +11,17 @@ post() {
 printf '$ POST /metrics\n'
 post "{\"timestamp\":\"$(date -u +%FT%TZ)\",\"cpu\":36.5,\"rps\":510}" | python3 -m json.tool
 printf '\n$ GET /analyze (cached) ↔ GET /analyze?mode=raw\n'
-cached=$(get analyze)
-raw=$(get 'analyze?mode=raw')
-[ "$cached" = "$raw" ]
+match=false
+# Concurrent writers can publish a different snapshot between the two reads.
+for attempt in {1..20}; do
+  cached=$(get analyze)
+  raw=$(get 'analyze?mode=raw')
+  if [ "$cached" = "$raw" ]; then
+    match=true
+    break
+  fi
+done
+"$match"
 printf 'Response bodies match (bytes=%s)\n' "${#cached}"
 printf '\n$ Invalid POST /metrics\n'
 status=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Host: telemetry.localhost' --data '{}' "$url/metrics")

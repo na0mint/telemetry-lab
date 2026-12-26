@@ -1,0 +1,6 @@
+namespace/telemetry unchanged (server dry run)
+configmap/telemetry-config unchanged (server dry run)
+deployment.apps/telemetry configured (server dry run)
+service/telemetry unchanged (server dry run)
+ingress.networking.k8s.io/telemetry unchanged (server dry run)
+horizontalpodautoscaler.autoscaling/telemetry unchanged (server dry run)

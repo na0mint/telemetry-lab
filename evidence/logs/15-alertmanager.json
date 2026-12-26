@@ -1,0 +1,27 @@
+[
+    {
+        "annotations": {
+            "summary": "More than five telemetry anomalies per minute"
+        },
+        "endsAt": "2026-12-26T23:04:01.044Z",
+        "fingerprint": "038607313b9e8e0d",
+        "receivers": [
+            {
+                "name": "lab-ui"
+            }
+        ],
+        "startsAt": "2026-12-26T22:57:51.044Z",
+        "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-26T23:00:06.052Z",
+        "generatorURL": "http://telemetry-prometheus-server-55b7cbc448-z4nz5:9090/graph?g0.expr=sum%28rate%28telemetry_anomalies_total%7Bjob%3D%22telemetry%22%7D%5B1m%5D%29%29+%2A+60+%3E+5&g0.tab=1",
+        "labels": {
+            "alertname": "TelemetryAnomalyBurst",
+            "severity": "warning"
+        }
+    }
+]

@@ -1,0 +1,73 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 370B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25.0-alpine
+#2 DONE 2.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 127B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 13.98kB done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440
+#5 resolve docker.io/library/golang:1.25.0-alpine@sha256:f18a072054848d87a8077455f0ac8a25886f2397f88bfdd222d6fafbb5bba440 done
+#5 sha256:90b50d3516e3fbf4aca43b9416e7dd8914c2623a08d12eeb55d98d72b864d50c 0B / 126B 0.2s
+#5 sha256:90b50d3516e3fbf4aca43b9416e7dd8914c2623a08d12eeb55d98d72b864d50c 126B / 126B 0.3s done
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 0B / 57.56MB 0.2s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 4.19MB / 57.56MB 1.2s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 7.34MB / 57.56MB 1.4s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 10.49MB / 57.56MB 1.5s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 16.78MB / 57.56MB 1.8s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 20.97MB / 57.56MB 2.0s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 26.21MB / 57.56MB 2.3s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 30.41MB / 57.56MB 2.4s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 34.60MB / 57.56MB 2.7s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 38.80MB / 57.56MB 2.9s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 45.09MB / 57.56MB 3.2s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 48.23MB / 57.56MB 3.3s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 51.38MB / 57.56MB 3.5s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 54.53MB / 57.56MB 3.6s
+#5 sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 57.56MB / 57.56MB 3.7s done
+#5 extracting sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1
+#5 extracting sha256:32f102543fc427310b92904023d73fa466d96754c15846c2fda90d69bc03afe1 1.5s done
+#5 extracting sha256:90b50d3516e3fbf4aca43b9416e7dd8914c2623a08d12eeb55d98d72b864d50c
+#5 extracting sha256:90b50d3516e3fbf4aca43b9416e7dd8914c2623a08d12eeb55d98d72b864d50c 0.0s done
+#5 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#5 DONE 5.3s
+
+#6 [build 2/6] WORKDIR /src
+#6 DONE 0.1s
+
+#7 [build 3/6] COPY go.mod go.sum ./
+#7 DONE 0.0s
+
+#8 [build 4/6] RUN go mod download
+#8 DONE 5.8s
+
+#9 [build 5/6] COPY main.go stats.go ./
+#9 DONE 0.0s
+
+#10 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /telemetry .
+#10 DONE 16.0s
+
+#11 [stage-1 1/1] COPY --from=build /telemetry /telemetry
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.3s done
+#12 exporting manifest sha256:33d6709745caa1359534b4046eb46640ccd0f95087f5f3f3dfbf5c2716b2521b done
+#12 exporting config sha256:351c7b5aa8812abaa5e8bbdc7be4aefaaab5b16bf44120694792e2892f55515f done
+#12 exporting attestation manifest sha256:26c69e69ce2f58dacacfc62f044742d56dcad4f4de61b77dcf06b2c9cfbe7493 done
+#12 exporting manifest list sha256:91f1f10c8777a662ae67ee170236bda6524a95c0bf8b7bbab0b9fadb53585e8d done
+#12 naming to docker.io/library/telemetry-lab:1.0.0 done
+#12 unpacking to docker.io/library/telemetry-lab:1.0.0 0.1s done
+#12 DONE 0.4s
+Image=telemetry-lab:1.0.0 Bytes=3683068 Platform=linux/arm64
+Image: "telemetry-lab:1.0.0" with ID "sha256:91f1f10c8777a662ae67ee170236bda6524a95c0bf8b7bbab0b9fadb53585e8d" not yet present on node "telemetry-lab-control-plane", loading...

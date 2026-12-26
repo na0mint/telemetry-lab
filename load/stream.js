@@ -12,7 +12,7 @@ export const options = {
   scenarios: {
     ingest: {
       executor: 'constant-arrival-rate', rate, timeUnit: '1s', duration,
-      preAllocatedVUs: 70, maxVUs: 200,
+      preAllocatedVUs: 250, maxVUs: 400,
     },
   },
   summaryTimeUnit: 'ms',

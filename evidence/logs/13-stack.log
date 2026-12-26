@@ -1,0 +1,25 @@
+Sat Dec 26 23:00:04 UTC 2026
+NAME                          STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+telemetry-lab-control-plane   Ready    control-plane   7m24s   v1.32.5   172.20.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.10.14-linuxkit   containerd://2.1.1
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/redis-master-0               1/1     Running   0          4m52s
+pod/telemetry-56dfc9cfcb-g7d6s   1/1     Running   0          101s
+pod/telemetry-56dfc9cfcb-k4kpd   1/1     Running   0          4s
+pod/telemetry-56dfc9cfcb-rr6g4   1/1     Running   0          19s
+pod/telemetry-56dfc9cfcb-wtmzn   1/1     Running   0          102s
+
+NAME                                            REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/telemetry   Deployment/telemetry   cpu: 119%/70%   2         5         3          5m5s
+
+NAME                                  CLASS             HOSTS                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/telemetry   telemetry-nginx   telemetry.localhost             80      5m5s
+NAME                                                       READY   STATUS    RESTARTS   AGE
+telemetry-grafana-546fc4497f-wxqmn                         1/1     Running   0          3m52s
+telemetry-prometheus-alertmanager-0                        2/2     Running   0          4m54s
+telemetry-prometheus-kube-state-metrics-6644c775b6-zqpb5   1/1     Running   0          4m54s
+telemetry-prometheus-server-55b7cbc448-z4nz5               2/2     Running   0          2m45s
+NAME                	NAMESPACE    	REVISION	UPDATED                             	STATUS  	CHART              	APP VERSION
+nginx               	ingress-nginx	1       	2026-12-27 01:55:16.651806 +0300 MSK	deployed	nginx-ingress-2.4.3	5.3.3      
+redis               	telemetry    	1       	2026-12-27 01:55:11.742944 +0300 MSK	deployed	redis-21.2.14      	8.0.3      
+telemetry-grafana   	monitoring   	1       	2026-12-27 01:56:12.223926 +0300 MSK	deployed	grafana-10.5.15    	12.3.1     
+telemetry-prometheus	monitoring   	2       	2026-12-27 01:58:21.453149 +0300 MSK	deployed	prometheus-31.3.1  	v3.17.0    

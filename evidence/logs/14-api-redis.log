@@ -1,0 +1,36 @@
+Sat Dec 26 23:11:06 UTC 2026
+$ POST /metrics
+{
+    "metric": {
+        "timestamp": "2026-12-26T23:11:07Z",
+        "cpu": 36.5,
+        "rps": 510
+    },
+    "pod": "telemetry-56dfc9cfcb-qtxkx",
+    "sequence": 21264,
+    "baseline_count": 50,
+    "baseline_ready": true,
+    "forecast_rps": 510.7755455462656,
+    "mean_cpu": 35,
+    "sigma_rps": 37.716758797096475,
+    "z_score": -0.020562359306582886,
+    "anomaly": false
+}
+
+$ GET /analyze (cached) ↔ GET /analyze?mode=raw
+Response bodies match (bytes=288)
+
+$ Invalid POST /metrics
+HTTP 400
+
+$ GET /metrics (Prometheus counters)
+telemetry_anomalies_total 835
+telemetry_cache_errors_total 0
+telemetry_queue_dropped_total 0
+telemetry_scored_total 21265
+
+$ redis-cli CONFIG GET maxmemory maxmemory-policy
+maxmemory-policy
+allkeys-lru
+maxmemory
+33554432

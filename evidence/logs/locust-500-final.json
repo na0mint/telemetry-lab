@@ -1,0 +1,9 @@
+{
+  "source": "Final console summary, 11-locust-500.log",
+  "requests": 152371,
+  "failures": 0,
+  "rps": 499.94,
+  "max_ms": 224.0,
+  "p95_ms": 18.0,
+  "p99_ms": 35.0
+}

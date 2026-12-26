@@ -1,0 +1,22 @@
+Sat Dec 26 23:00:35 UTC 2026
+Profile source: telemetry-56dfc9cfcb-g7d6s during Locust 500 RPS
+File: telemetry
+Build ID: f6ab9b3533ba47ac6de7dd5eb643995ddf294f24
+Type: cpu
+Time: 2026-12-27 02:00:05 MSK
+Duration: 30s, Total samples = 790ms ( 2.63%)
+Showing nodes accounting for 510ms, 64.56% of 790ms total
+Showing top 12 nodes out of 215
+      flat  flat%   sum%        cum   cum%
+     310ms 39.24% 39.24%      310ms 39.24%  internal/runtime/syscall.Syscall6
+      60ms  7.59% 46.84%       60ms  7.59%  runtime.futex
+      20ms  2.53% 49.37%      130ms 16.46%  encoding/json.structEncoder.encode
+      20ms  2.53% 51.90%       20ms  2.53%  internal/bytealg.IndexByteString
+      20ms  2.53% 54.43%       30ms  3.80%  strconv.fmtF
+      20ms  2.53% 56.96%       20ms  2.53%  strconv.ryuDigits32
+      10ms  1.27% 58.23%       10ms  1.27%  bufio.(*Writer).Available (inline)
+      10ms  1.27% 59.49%       20ms  2.53%  bufio.(*Writer).WriteByte
+      10ms  1.27% 60.76%       10ms  1.27%  bytes.(*Buffer).WriteString
+      10ms  1.27% 62.03%       10ms  1.27%  encoding/json.appendCompact
+      10ms  1.27% 63.29%       90ms 11.39%  encoding/json.floatEncoder.encode
+      10ms  1.27% 64.56%       40ms  5.06%  encoding/json.indirect

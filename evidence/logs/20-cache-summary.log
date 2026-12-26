@@ -1,0 +1,9 @@
+Paired read test: 100 pairs/s for 30 s; alternate order; identical snapshot
+Both modes use Redis. Cached returns report bytes; raw decodes and recomputes.
+Scope                  cached (ms)   raw (ms)   change vs. raw
+Ingress client mean        1.510       1.560        -3.2%
+Ingress client p50         1.203       1.269        -5.2%
+Ingress client p95         3.420       3.483        -1.8%
+Go handler mean            0.191       0.254       -24.9%
+HTTP checks passed: 6000
+Prometheus: increase(sum)/increase(count), grouped by mode, 45-second window.

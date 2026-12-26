@@ -1,0 +1,8 @@
+LAST SEEN   TYPE      REASON                         OBJECT                              MESSAGE
+7m40s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/telemetry   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+7m40s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/telemetry   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+7m25s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/telemetry   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+7m25s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/telemetry   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+6m25s       Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 3; reason: cpu resource utilization (percentage of request) above target
+6m10s       Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m40s       Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 5; reason: cpu resource utilization (percentage of request) above target

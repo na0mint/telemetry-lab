@@ -1,0 +1,15 @@
+Release "nginx" does not exist. Installing it now.
+Pulled: ghcr.io/nginx/charts/nginx-ingress:2.4.3
+Digest: sha256:560bb4283dc51acfcb5ebb73eca3e5a8159b918f232ebb24034ac0229aa717b8
+NAME: nginx
+LAST DEPLOYED: Sun Dec 27 01:55:16 2026
+NAMESPACE: ingress-nginx
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+NGINX Ingress Controller 5.3.3 has been installed.
+
+For release notes, see: https://docs.nginx.com/nginx-ingress-controller/changelog/
+
+For Helm installation instructions, see: https://docs.nginx.com/nginx-ingress-controller/install/helm/

@@ -1,0 +1,10 @@
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/redis-master-0               1/1     Running   0          3m53s
+pod/telemetry-56dfc9cfcb-g7d6s   1/1     Running   0          42s
+pod/telemetry-56dfc9cfcb-wtmzn   1/1     Running   0          43s
+
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/telemetry   Deployment/telemetry   cpu: 4%/70%   2         5         2          4m6s
+
+NAME                                  CLASS             HOSTS                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/telemetry   telemetry-nginx   telemetry.localhost             80      4m6s

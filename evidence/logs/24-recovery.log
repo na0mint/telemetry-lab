@@ -1,0 +1,29 @@
+Sat Dec 26 23:14:05 UTC 2026
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/telemetry   Deployment/telemetry   cpu: 4%/70%   2         5         2          19m
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/redis-master-0               1/1     Running   0          18m
+pod/telemetry-56dfc9cfcb-g7d6s   1/1     Running   0          15m
+pod/telemetry-56dfc9cfcb-k4kpd   1/1     Running   0          14m
+
+NAME                                  CLASS             HOSTS                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/telemetry   telemetry-nginx   telemetry.localhost             80      19m
+NAME                                                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/telemetry-grafana                         1/1     1            1           17m
+deployment.apps/telemetry-prometheus-kube-state-metrics   1/1     1            1           18m
+deployment.apps/telemetry-prometheus-server               1/1     1            1           18m
+
+NAME                                                 READY   AGE
+statefulset.apps/telemetry-prometheus-alertmanager   1/1     18m
+LAST SEEN   TYPE      REASON                         OBJECT                              MESSAGE
+15m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/telemetry   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+15m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/telemetry   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+15m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/telemetry   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+15m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/telemetry   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+14m         Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 3; reason: cpu resource utilization (percentage of request) above target
+4m34s       Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 4; reason: cpu resource utilization (percentage of request) above target
+4m4s        Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 5; reason: cpu resource utilization (percentage of request) above target
+93s         Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 4; reason: All metrics below target
+63s         Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 3; reason: All metrics below target
+33s         Normal    SuccessfulRescale              horizontalpodautoscaler/telemetry   New size: 2; reason: All metrics below target

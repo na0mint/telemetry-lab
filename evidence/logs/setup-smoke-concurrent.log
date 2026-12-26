@@ -1,0 +1,23 @@
+$ POST /metrics
+{
+    "metric": {
+        "timestamp": "2026-12-26T23:00:06Z",
+        "cpu": 36.5,
+        "rps": 510
+    },
+    "pod": "telemetry-56dfc9cfcb-rr6g4",
+    "sequence": 3084,
+    "baseline_count": 50,
+    "baseline_ready": true,
+    "forecast_rps": 500.70254485457025,
+    "mean_cpu": 35,
+    "sigma_rps": 19.632148950222366,
+    "z_score": 0.4735831604071261,
+    "anomaly": false
+}
+
+$ GET /analyze (cached) ↔ GET /analyze?mode=raw
+
+$ redis-cli CONFIG GET maxmemory maxmemory-policy
+NOAUTH Authentication required.
+

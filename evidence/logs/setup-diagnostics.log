@@ -1,0 +1,9 @@
+Sat Dec 26 22:56:31 UTC 2026
+              /metrics   telemetry:http (10.244.0.8:8080,10.244.0.7:8080)
+              /analyze   telemetry:http (10.244.0.8:8080,10.244.0.7:8080)
+Annotations:  <none>
+Events:
+  Type     Reason    Age   From                      Message
+  ----     ------    ----  ----                      -------
+  Warning  Rejected  42s   nginx-ingress-controller  spec.rules[0].host: Required value
+time=2026-12-26T22:56:28.020Z level=ERROR source=main.go:807 msg="Error loading config (--config.file=/etc/config/prometheus.yml)" file=/etc/config/prometheus.yml err="parsing YAML file /etc/config/prometheus.yml: global scrape timeout greater than scrape interval"
